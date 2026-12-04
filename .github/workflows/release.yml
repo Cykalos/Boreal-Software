@@ -154,17 +154,18 @@ jobs:
           git tag -a "$TAG" -m "Release $TAG"
           git push origin "$TAG"
 
+      # GitHub CLI preinstalled on the runner: no third-party action needed.
       - name: GitHub release
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
-        with:
-          tag_name: ${{ needs.prepare.outputs.tag }}
-          name: Clavier Boréal ${{ needs.prepare.outputs.tag }}
-          body_path: release-body.md
-          files: |
-            dist/Clavier-Boreal.exe
-            dist/Clavier-Boreal.exe.sha256
-          fail_on_unmatched_files: true
-          make_latest: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          gh release create "$TAG" \
+            --verify-tag \
+            --title "Clavier Boréal $TAG" \
+            --notes-file release-body.md \
+            --latest \
+            dist/Clavier-Boreal.exe dist/Clavier-Boreal.exe.sha256
 
       - name: Update CHANGELOG.md
         env:
