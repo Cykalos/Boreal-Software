@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions   # .github/workflows/
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: "chore(deps)" }
+    groups:
+      github-actions: { patterns: ["*"] }
+
+  - package-ecosystem: pip              # requirements-gui.txt
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: "chore(deps)" }
+    groups:
+      minor-patch: { update-types: ["minor", "patch"] }

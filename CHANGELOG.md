@@ -1,5 +1,12 @@
 # Changelog — Clavier Boréal
 
+From 0.10.0 on, each version is generated automatically from the commits and described
+in English first, then in French (🇫🇷 En français). Versions up to 0.9.0 were written by hand.
+
+À partir de la 0.10.0, chaque version est générée automatiquement depuis les commits et
+décrite en anglais, puis en français (🇫🇷 En français). Les versions jusqu'à la 0.9.0 ont
+été rédigées à la main.
+
 ## 0.9.0 — 2026-12-04
 
 ### Français

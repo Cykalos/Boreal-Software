@@ -1,0 +1,179 @@
+name: Release
+
+# Every push to main publishes a GitHub release with the Windows executable:
+#  - version computed from the commit messages (Conventional Commits)
+#      fix: ...                 -> patch       (0.9.0 -> 0.9.1)
+#      feat: ...                -> minor       (0.9.0 -> 0.10.0)
+#      feat!: / BREAKING CHANGE -> major       (0.9.0 -> 1.0.0)
+#  - bilingual changelog (EN + FR) generated from the commits ("FR:" line in the
+#    commit body for the French text), added to the release notes and CHANGELOG.md
+#  - Clavier-Boreal.exe built and checked on Windows, attached with its SHA-256
+# Add [skip release] to a commit message to publish nothing for it.
+#
+# Not compatible with the "PR obligatoire" and "Commits signes" rulesets:
+# this workflow pushes CHANGELOG.md directly to main.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: "!contains(github.event.head_commit.message, '[skip release]') && !startsWith(github.event.head_commit.message, 'chore(release)')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      skip: ${{ steps.info.outputs.skip }}
+      version: ${{ steps.info.outputs.version }}
+      tag: ${{ steps.info.outputs.tag }}
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          fetch-depth: 0       # full history and tags, needed to compute the version
+          persist-credentials: false
+
+      - name: Version and changelog
+        id: info
+        run: bash .github/scripts/release-info.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.info.outputs.skip != 'true'
+        with:
+          name: release-notes
+          path: release-notes.md
+
+  build:
+    needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-gui.txt
+
+      - name: Set version
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        shell: pwsh
+        run: |
+          if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid version: $env:VERSION" }
+          $file = 'offline_app/__init__.py'
+          (Get-Content -LiteralPath $file -Raw) -replace 'VERSION = "[^"]*"', "VERSION = `"$env:VERSION`"" |
+            Set-Content -LiteralPath $file -NoNewline -Encoding utf8
+
+      - name: Tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m unittest discover -s tests -t .
+
+      - name: Build executable
+        shell: pwsh
+        run: |
+          python tools/make_icon.py
+          python -m PyInstaller --noconfirm --clean Boreal.spec
+          python tools/audit_build.py
+
+      - name: Self-test executable (no HID, no network)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath 'dist\Clavier-Boreal.exe' -ArgumentList @('--self-test','--output-json','self-test.json') -PassThru -WindowStyle Hidden
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); throw 'Self-test timed out.' }
+          if ($p.ExitCode -ne 0) { throw "Self-test failed ($($p.ExitCode))." }
+          $r = Get-Content -LiteralPath 'self-test.json' -Raw | ConvertFrom-Json
+          if ($r.status -ne 'ok' -or $r.hid_loaded -ne $false -or $r.network_guard -ne $true) { throw 'Incomplete self-test result.' }
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath 'dist\Clavier-Boreal.exe').Hash.ToLower()
+          "$hash  Clavier-Boreal.exe" | Set-Content -LiteralPath 'dist\Clavier-Boreal.exe.sha256' -Encoding ascii
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-exe
+          path: |
+            dist/Clavier-Boreal.exe
+            dist/Clavier-Boreal.exe.sha256
+          if-no-files-found: error
+
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write          # tag, release and CHANGELOG.md commit
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: true   # this job pushes the tag and CHANGELOG.md
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-notes
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-exe
+          path: dist
+
+      - name: Add checksum to the notes
+        run: |
+          {
+            echo
+            echo "---"
+            echo
+            echo "**Clavier-Boreal.exe** — Windows 10/11 x64. SHA-256: \`$(cut -d' ' -f1 dist/Clavier-Boreal.exe.sha256)\`"
+            echo
+            echo "Unofficial software, not affiliated with Tryhard. / Logiciel non officiel, sans lien avec Tryhard."
+          } > notes-with-checksum.md
+          cat release-notes.md notes-with-checksum.md > release-body.md
+
+      - name: Tag
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Release $TAG"
+          git push origin "$TAG"
+
+      - name: GitHub release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: Clavier Boréal ${{ needs.prepare.outputs.tag }}
+          body_path: release-body.md
+          files: |
+            dist/Clavier-Boreal.exe
+            dist/Clavier-Boreal.exe.sha256
+          fail_on_unmatched_files: true
+          make_latest: true
+
+      - name: Update CHANGELOG.md
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          # Inserts the notes before the first version ("## "), after the file header
+          awk 'FNR==NR{notes=notes $0 "\n"; next} !done && /^## /{printf "%s\n", notes; done=1} {print} END{if(!done) printf "\n%s", notes}' release-notes.md CHANGELOG.md > CHANGELOG.tmp
+          mv CHANGELOG.tmp CHANGELOG.md
+          git add CHANGELOG.md
+          git commit -m "chore(release): $TAG [skip release]" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main

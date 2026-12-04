@@ -89,6 +89,30 @@ Pour essayer l'interface sans clavier : `python app.py --demo`.
 | `analysis/` | Méthode d'analyse, captures WebHID du site (trames uniquement) |
 | `observe_webhid.js` | Script d'observation WebHID (DevTools) pour étudier une nouvelle fonction |
 | `docs/` | Protocole, interface, analyse (en français) |
+| `.github/` | Tests automatiques (CI), releases, Dependabot |
+
+### Versions et releases
+
+Chaque push sur `main` publie automatiquement une release (GitHub Actions) avec
+`Clavier-Boreal.exe` construit et vérifié sur Windows, son empreinte SHA-256 et un
+changelog bilingue. La version suit les messages de commit
+([Conventional Commits](https://www.conventionalcommits.org/fr/)) :
+
+| Message | Version |
+| --- | --- |
+| `fix: …` | correctif, 0.9.0 → 0.9.1 |
+| `feat: …` | nouveauté, 0.9.0 → 0.10.0 |
+| `feat!: …` ou `BREAKING CHANGE` | changement majeur, 0.9.0 → 1.0.0 |
+
+Une ligne `FR:` dans le corps du commit donne le texte français ; `[skip release]`
+dans le message ne publie rien.
+
+```text
+feat(lighting): add brightness control
+- Reads and writes the main lighting brightness
+FR: réglage de la luminosité
+- Lecture et écriture de la luminosité de l'éclairage principal
+```
 
 ### Crédits
 
@@ -174,6 +198,23 @@ To try the interface without a keyboard: `python app.py --demo`.
 | `analysis/` | Analysis method, WebHID captures of the site (frames only) |
 | `observe_webhid.js` | WebHID observation script (DevTools) to study a new feature |
 | `docs/` | Protocol, interface and analysis notes (in French) |
+| `.github/` | Automated tests (CI), releases, Dependabot |
+
+### Versions and releases
+
+Every push to `main` automatically publishes a release (GitHub Actions) with
+`Clavier-Boreal.exe` built and checked on Windows, its SHA-256 checksum and a bilingual
+changelog. The version follows the commit messages
+([Conventional Commits](https://www.conventionalcommits.org/)):
+
+| Message | Version |
+| --- | --- |
+| `fix: …` | fix, 0.9.0 → 0.9.1 |
+| `feat: …` | feature, 0.9.0 → 0.10.0 |
+| `feat!: …` or `BREAKING CHANGE` | breaking change, 0.9.0 → 1.0.0 |
+
+An `FR:` line in the commit body provides the French text; `[skip release]` in the
+message publishes nothing.
 
 ### Credits
 
