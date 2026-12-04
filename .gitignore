@@ -24,3 +24,6 @@ tests/gui-*-smoke.json
 tests/visual-*/
 tests/*.txt
 tests/build-audit.json
+
+# Dossier local non publié
+_hors-github/
