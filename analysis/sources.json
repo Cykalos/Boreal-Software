@@ -1,0 +1,97 @@
+{
+  "retrieved_on": "2026-11-13",
+  "timezone": "Europe/Paris",
+  "method": "Téléchargement HTTPS des ressources publiques sans exécution du site",
+  "assets": [
+    {
+      "file": "analysis/site/agreement.min.js",
+      "url": "https://tryhard-software.com/js/agreement.min.js?v=1794377186067",
+      "bytes": 200330,
+      "sha256": "5184218f6dc3b691eee98fbe78548114787e510695a736ff7420c9496631cfa3"
+    },
+    {
+      "file": "analysis/site/brandConfig.min.js",
+      "url": "https://tryhard-software.com/js/brandConfig.min.js?v=1794377186067",
+      "bytes": 93397,
+      "sha256": "c0861f468f47b24a56f2dff0e24cc527732310d9a4fd6995d9c518e89466826b"
+    },
+    {
+      "file": "analysis/site/clearCache.min.js",
+      "url": "https://tryhard-software.com/js/clearCache.min.js?v=1794377186067",
+      "bytes": 16649,
+      "sha256": "db86bad3361e049f8299f43c18634e941e21e5b638717756aa5e376d54a88b32"
+    },
+    {
+      "file": "analysis/site/device.json",
+      "url": "https://tryhard-software.com/config/device.json",
+      "bytes": 143125,
+      "sha256": "f5500f89ac415b98d4e1c7959c2d92e7296f9db1f7aaef450f0bc84cd0c741cb"
+    },
+    {
+      "file": "analysis/site/deviceConfig.min.js",
+      "url": "https://tryhard-software.com/js/deviceConfig.min.js?v=1794377186067",
+      "bytes": 14788,
+      "sha256": "a001e029e99afb0d58d9a0c220a091661f891810051117b67494d038fc4f64ff"
+    },
+    {
+      "file": "analysis/site/fnKeys.json",
+      "url": "https://tryhard-software.com/config/fnKeys.json",
+      "bytes": 3450,
+      "sha256": "2216cf49ef0635cdfc718734fd88b31a96256fb74d1b452a72d5bbb30f59a575"
+    },
+    {
+      "file": "analysis/site/gamePadKey.min.js",
+      "url": "https://tryhard-software.com/js/gamePadKey.min.js?v=1794377186067",
+      "bytes": 35161,
+      "sha256": "f6b8e9b772a26996e4778c51b0be6cccbcb97f3561b3d6abcf4e99e8eb486a18"
+    },
+    {
+      "file": "analysis/site/index.html",
+      "url": "https://tryhard-software.com/",
+      "bytes": 9425,
+      "sha256": "128d710e66e891f4c483d06a132fec1f0e793ee070ee5ce3e3392511c5a921b3"
+    },
+    {
+      "file": "analysis/site/keysFr.json",
+      "url": "https://tryhard-software.com/config/keysFr.json",
+      "bytes": 17636,
+      "sha256": "f69747efabf7a547a591feac32c47b59777e516b3f983e628db416f56753618c"
+    },
+    {
+      "file": "analysis/site/language.min.js",
+      "url": "https://tryhard-software.com/js/language.min.js?v=1794377186067",
+      "bytes": 18799,
+      "sha256": "5202a224ebd4b5c40ee39e23938088a71696656efa12c84127a49b2da474f62d"
+    },
+    {
+      "file": "analysis/site/SXZ66KEYHEARGB.json",
+      "url": "https://tryhard-software.com/config/keys/SXZ66KEYHEARGB.json",
+      "bytes": 8316,
+      "sha256": "1b3ecf249c0f4959daf71405e226b47a1a2451ea3b1f43b6c7b43619331acf71"
+    },
+    {
+      "file": "analysis/site/themes.min.js",
+      "url": "https://tryhard-software.com/js/themes.min.js?v=1794377186067",
+      "bytes": 66411,
+      "sha256": "8e699d17db97d0552274f036cc52725d16b74f24fbb9872d301667d46e412b38"
+    },
+    {
+      "file": "analysis/site/v1.html",
+      "url": "https://tryhard-software.com/v1.html",
+      "bytes": 96868,
+      "sha256": "e14c675ed1303352e1f156a70e32ce83f698c5f8385cf5a94d20f946cdefbe62"
+    },
+    {
+      "file": "analysis/site/variable.min.js",
+      "url": "https://tryhard-software.com/js/variable.min.js?v=1794377186067",
+      "bytes": 28450,
+      "sha256": "20021d0aa615f22cb9e353805205b5f77d4e13eaf65f586c8559c9fc5ff5255f"
+    },
+    {
+      "file": "analysis/site/wmIndex.min.js",
+      "url": "https://tryhard-software.com/js/wmIndex.min.js?v=1794377186067",
+      "bytes": 666492,
+      "sha256": "a3ff729db822748d98ea5e1944fb3fe0cd86dc89c360e5d1fd056b4abeadb16c"
+    }
+  ]
+}

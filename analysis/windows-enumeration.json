@@ -1,0 +1,14 @@
+{
+  "observed_on": "2026-11-13",
+  "method": "Get-PnpDevice -PresentOnly, filtre VID_2E3C&PID_C365",
+  "hid_reports_sent": 0,
+  "vendor_id": "0x2E3C",
+  "product_id": "0xC365",
+  "present": true,
+  "vendor_interface": "MI_02",
+  "vendor_interface_friendly_name": "Périphérique fournisseur HID",
+  "status": "OK",
+  "product_internal_name_read": false,
+  "firmware_read": false,
+  "note": "MI_02 est une interface candidate ; usage et descripteur HID non vérifiés."
+}

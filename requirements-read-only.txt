@@ -1,0 +1,2 @@
+# Wheel CPython 3.14, Windows x64, préparée dans wheels/.
+hidapi==0.15.0 --hash=sha256:df0dd435562654e27ad0c7d045074eb1e1e016b09167dd48a258dec1ce4b9127

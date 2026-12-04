@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="160" viewBox="0 0 260 160">
+  <!-- Motif original Boréal : cinq pétales géométriques, sans illustration de tiers. -->
+  <defs><g id="flower" fill="#974452" fill-opacity=".10"><ellipse cy="-14" rx="8" ry="15"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(72)"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(144)"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(216)"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(288)"/><circle r="4" fill="#84343c"/></g></defs>
+  <use href="#flower" x="45" y="55"/><use href="#flower" x="181" y="118" transform="rotate(12 181 118)"/><ellipse cx="124" cy="41" rx="4" ry="9" fill="#974452" fill-opacity=".08" transform="rotate(38 124 41)"/>
+</svg>

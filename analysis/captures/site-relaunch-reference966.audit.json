@@ -1,0 +1,59 @@
+{
+  "data": {
+    "artifact_kind": "independent_site_relaunch_audit",
+    "source": "backups\\tryhard-site-apply-relaunch-20261113-reference966.json",
+    "source_content_sha256": "4cb50f53372fb2c794064ba4d063ec8f0d6ea4dfe097787d0cba7bce4d9fd395",
+    "status": "persisted_and_restored",
+    "persistence_survived": true,
+    "restoration_required": false,
+    "usb_absence_sampled_seconds": [
+      15.245975800000451
+    ],
+    "confirmation_oui": true,
+    "raw_reports_checked": 1194,
+    "raw_layer_reads_reassembled": 20,
+    "captured_empty_reads_checked": 55,
+    "only_authorized_out_frames": true,
+    "exact_apply_and_restore_frames": true,
+    "ack_shape_and_counts_verified": true,
+    "original_raw_sha256": "966267c598d0b809a09a31499e1e27800d550a640d92a20642d0f65ca786be30",
+    "persisted_raw_sha256": "1f48fbc3392472fa1f3013165fbc19f02c3a26684f5d37e2fb8634b6e1e0987d",
+    "no_out_between_apply_and_reconnect": true,
+    "batches": [
+      {
+        "variant": "apply",
+        "sent": 111,
+        "acks": {
+          "19": 50,
+          "18": 20,
+          "22": 40
+        },
+        "last_out_offset_ms": 208.354,
+        "max_lateness_ms": 1.215
+      },
+      {
+        "variant": "restore",
+        "sent": 111,
+        "acks": {
+          "19": 50,
+          "18": 20,
+          "22": 40
+        },
+        "last_out_offset_ms": 208.427,
+        "max_lateness_ms": 0.544
+      }
+    ],
+    "limits": [
+      "USB presence sampling does not measure electrical power.",
+      "Physical PgDn behavior is not validated by this replay tool.",
+      "Restoration read back twice; no second power cycle of restored state.",
+      "Minimum sequence necessary for persistence remains unknown."
+    ]
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "scope": "data_canonical_json_utf8",
+    "canonicalization": "json_sort_keys_compact_ensure_ascii_false_no_nan",
+    "sha256": "8e0eb736e1d76c7dc54850a3f688bd318f1abd474e8eed4cd1b6c519f604aa68"
+  }
+}

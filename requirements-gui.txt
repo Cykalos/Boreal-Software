@@ -1,0 +1,4 @@
+# Préparation du poste de développement uniquement ; installation possible depuis wheels/.
+hidapi==0.15.0
+PySide6_Essentials==6.12.0
+PyInstaller==6.22.3

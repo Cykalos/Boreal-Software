@@ -1,0 +1,98 @@
+{
+  "data": {
+    "artifact_kind": "tryhard_browser_capture_audit",
+    "source_file": "logtryhard.txt",
+    "source_sha256": "fac807acff599b9c77dac4c2ce67f3bc6615f99cccd321e05b56d98101235a65",
+    "observation_level": "H_WebHID_not_USB_URB",
+    "browser_status": {
+      "active": false,
+      "events": 747,
+      "reports": 740,
+      "devices": 1,
+      "pendingCalls": 0,
+      "loggerErrors": 0,
+      "hooksIntact": true
+    },
+    "apply_window": [
+      377,
+      596
+    ],
+    "ack_tail": [
+      597,
+      598
+    ],
+    "apply_out_count": 111,
+    "config_out_count": 110,
+    "heartbeat_in_window_seq": 390,
+    "duration_first_to_last_out_ms": 208.1,
+    "out_families": {
+      "19": 50,
+      "01": 1,
+      "18": 20,
+      "22": 40
+    },
+    "original_sequence_sha256": "8ba5f7dfca849bedc7fe15b27512eabc35e9b205c4f2bac2b790a03298e3d5f2",
+    "modified_sequence_sha256": "aae96899a5cb2ceef0b1947b796fcaa15bb85cae18e14e8bb8ae763bf4948e72",
+    "sparse_default_sha256": "966267c598d0b809a09a31499e1e27800d550a640d92a20642d0f65ca786be30",
+    "modified_sparse_default_sha256": "1f48fbc3392472fa1f3013165fbc19f02c3a26684f5d37e2fb8634b6e1e0987d",
+    "effective_default_sha256": "1aab960aadfaa99ad43799ba2791ce304aa1f82e0a9b0388449c9348d4f88dc7",
+    "expected_effective_default_sha256": "a675aff670d9e2f172ba6d21f2c00f08dab08cf6ce8f4608aa88714b1b842f8d",
+    "sparse_nonzero_entries": [
+      [
+        81,
+        "13e3e116"
+      ],
+      [
+        103,
+        "13e72c00"
+      ],
+      [
+        120,
+        "01000000"
+      ]
+    ],
+    "effective_nonzero_count": 66,
+    "empty_macro_slot_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+    "empty_advanced_40_records_sha256": "e61f41d57db208c5f92a35c4ce7198570924a3fc87eeba83441fceee5d6a2865",
+    "read_empty_macro_bytes_per_slot": 256,
+    "read_advanced_bytes_per_slot": 40,
+    "write_advanced_bytes_per_slot": 50,
+    "post_last_out_heartbeat_count": 74,
+    "observed_after_last_out_ms": 74619.9,
+    "modification": {
+      "frame_index_zero_based": 58,
+      "source_seq": 492,
+      "wire_offset": 26,
+      "before": "13e72c00",
+      "after": "00000000"
+    },
+    "read_request_source_seqs": {
+      "identity": 5,
+      "capabilities": 8,
+      "default": 118,
+      "fn": 129,
+      "advanced": 72,
+      "macro_0": 12,
+      "macro_1": 18,
+      "macro_2": 24,
+      "macro_3": 30,
+      "macro_4": 36,
+      "macro_5": 42,
+      "macro_6": 48,
+      "macro_7": 54,
+      "macro_8": 60,
+      "macro_9": 66
+    },
+    "limits": [
+      "La table effective PageDown 004e0000 après suppression de surcharge reste une attente à vérifier.",
+      "Aucune conclusion de persistance du rejeu avant le prochain essai utilisateur.",
+      "21/11 silencieux dans cette capture ne démontre pas une absence de profils embarqués."
+    ]
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "scope": "data_canonical_json_utf8",
+    "canonicalization": "json_sort_keys_compact_ensure_ascii_false_no_nan",
+    "sha256": "73cdf73da10a07a3af2dab1e7c1c187721b1fb141f52ecc05216b01c21a5e674"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "background": {
+    "file": "TRYHARD_collec_haya.webp",
+    "xy": [
+      300,
+      320
+    ],
+    "hex": "#fee4e8",
+    "method": "Pixel le plus proche de la teinte demandée dans une zone du composant visible",
+    "roi": [
+      300,
+      320,
+      600,
+      430
+    ]
+  },
+  "alpha": {
+    "file": "TRYHARD_collec_haya2.webp",
+    "xy": [
+      212,
+      17
+    ],
+    "hex": "#f2acb6",
+    "method": "Pixel le plus proche de la teinte demandée dans une zone du composant visible",
+    "roi": [
+      80,
+      0,
+      550,
+      240
+    ]
+  },
+  "modifier": {
+    "file": "TRYHARD_collec_haya2.webp",
+    "xy": [
+      314,
+      297
+    ],
+    "hex": "#d7c3b5",
+    "method": "Pixel le plus proche de la teinte demandée dans une zone du composant visible",
+    "roi": [
+      130,
+      150,
+      580,
+      355
+    ]
+  },
+  "enter": {
+    "file": "TRYHARD_collec_haya.webp",
+    "xy": [
+      540,
+      106
+    ],
+    "hex": "#84323e",
+    "method": "Pixel le plus proche de la teinte demandée dans une zone du composant visible",
+    "roi": [
+      450,
+      90,
+      600,
+      180
+    ]
+  },
+  "knob": {
+    "file": "TRYHARD_collec_haya.webp",
+    "xy": [
+      662,
+      24
+    ],
+    "hex": "#984354",
+    "method": "Pixel le plus proche de la teinte demandée dans une zone du composant visible",
+    "roi": [
+      650,
+      15,
+      710,
+      75
+    ]
+  },
+  "case": {
+    "file": "TRYHARD_collec_haya.webp",
+    "xy": [
+      761,
+      97
+    ],
+    "hex": "#e9a1ac",
+    "method": "Pixel le plus proche de la teinte demandée dans une zone du composant visible",
+    "roi": [
+      690,
+      80,
+      780,
+      270
+    ]
+  },
+  "border": {
+    "file": "TRYHARD_collec_haya.webp",
+    "xy": [
+      629,
+      208
+    ],
+    "hex": "#d9c2b5",
+    "method": "Pixel le plus proche de la teinte demandée dans une zone du composant visible",
+    "roi": [
+      600,
+      180,
+      710,
+      270
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+
+# Build outputs
+build/
+dist/
+wheels/
+
+# Local, personal or third-party material (never published)
+backups/
+assets-local/
+config.json
+config.json.*.tmp
+_export/
+analysis/site/
+analysis/vendor/
+Capture d'écran *.png
+
+# Generated test artifacts
+tests/gui-*.png
+tests/gui-*-smoke.json
+tests/visual-*/
+tests/*.txt
+tests/build-audit.json

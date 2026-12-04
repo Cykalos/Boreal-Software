@@ -1,0 +1,57 @@
+{
+  "source": "analysis/captures/logtryhard-20261114-combination.txt",
+  "source_sha256": "358341165e3e835b3b5cc23066f61e3e64c8f4cdc051b87bc7f55d780769e57a",
+  "created_at_utc": "2026-11-14T10:44:40.669Z",
+  "evidence_level": "H: capture navigateur fournie par utilisateur, aucun accès HID pendant analyse",
+  "apply_sequences": [
+    {
+      "start_seq": 380,
+      "end_seq": 597,
+      "duration_ms": 286.5,
+      "counts": {
+        "19": 50,
+        "18": 20,
+        "22": 40
+      },
+      "default_sha256": "e72070e6ea3cde9c75d3aa9f8ec146782b7d41cbf37d4a9ffabaec03f6aeb1de",
+      "nonzero_default": {
+        "59": "13e0e104",
+        "81": "13e3e116",
+        "103": "13e72c00",
+        "120": "01000000"
+      }
+    },
+    {
+      "start_seq": 648,
+      "end_seq": 833,
+      "duration_ms": 260.8,
+      "counts": {
+        "19": 50,
+        "18": 20,
+        "22": 40
+      },
+      "default_sha256": "966267c598d0b809a09a31499e1e27800d550a640d92a20642d0f65ca786be30",
+      "nonzero_default": {
+        "81": "13e3e116",
+        "103": "13e72c00",
+        "120": "01000000"
+      }
+    },
+    {
+      "start_seq": 871,
+      "end_seq": 1088,
+      "duration_ms": 315.4,
+      "counts": {
+        "19": 50,
+        "18": 20,
+        "22": 40
+      },
+      "default_sha256": "966267c598d0b809a09a31499e1e27800d550a640d92a20642d0f65ca786be30",
+      "nonzero_default": {
+        "81": "13e3e116",
+        "103": "13e72c00",
+        "120": "01000000"
+      }
+    }
+  ]
+}

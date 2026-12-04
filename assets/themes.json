@@ -1,0 +1,6 @@
+{
+  "product_defaults":{"SXZ66KEYHEARGB":{"default":"light","hayami":"sakura"}},
+  "light":{"ui":{},"keyboard":{"mod_key":"#ffffff","special_key":"#ffffff","special_text":"#b1b3b3","knob":"#b1b3b3","knob_border":"#ffffff","hover":"#e2e4e8","board_border":"#ededed"}},
+  "dark":{"ui":{},"keyboard":{"mod_key":"#2c3038","special_key":"#2c3038","special_text":"#b1b3b3","knob":"#b1b3b3","knob_border":"#2c3038","hover":"#444b58","board_border":"#20232b"}},
+  "sakura":{"ui":{"bg":"#fee4e8","panel":"#fff0f2","sidebar":"#fbe0e5","border":"#d9c2b5","text":"#56383c","muted":"#70454b","legend":"#56383c","key":"#f2acb6","disabled_key":"#eed2d8","accent":"#84323e","selected":"#84323e","selected_text":"#fff4ef","board":"#e9a1ac","status_ok":"#246342","status_error":"#9f182f"},"keyboard":{"mod_key":"#d7c3b5","special_key":"#84323e","special_text":"#fff4ef","knob":"#984354","knob_border":"#d9c2b5","hover":"#facbd3","board_border":"#d9c2b5"}}
+}
