@@ -1,0 +1,25 @@
+# Generic template: keep only the blocks matching the files present in the repository.
+# The script (audit mode) generates a version already adapted to each repository in rapport/<repo>/.
+version: 2
+updates:
+  - package-ecosystem: github-actions   # .github/workflows/
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: "chore(deps)" }
+    groups:
+      github-actions: { patterns: ["*"] }
+
+  # - package-ecosystem: npm            # package.json
+  # - package-ecosystem: pip            # requirements.txt / pyproject.toml
+  # - package-ecosystem: gradle         # build.gradle(.kts)
+  # - package-ecosystem: maven          # pom.xml
+  # - package-ecosystem: cargo          # Cargo.toml
+  # - package-ecosystem: gomod          # go.mod
+  # - package-ecosystem: nuget          # *.csproj / *.sln
+  # - package-ecosystem: composer       # composer.json
+  # - package-ecosystem: docker         # Dockerfile
+  #   directory: /
+  #   schedule: { interval: monthly }
+  #   commit-message: { prefix: "chore(deps)" }
+  #   groups:
+  #     minor-patch: { update-types: ["minor", "patch"] }
